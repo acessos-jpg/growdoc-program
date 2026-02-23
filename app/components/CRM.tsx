@@ -117,9 +117,12 @@ export default function CRM() {
           <p className="text-white/40 text-sm mb-4">
             Você não paga nada a mais pelo CRM. Ele é nosso e está incluso no plano Program.
           </p>
-          <div className="inline-flex items-center gap-2 text-[#01FEC2] text-sm">
-            <CheckCircle className="w-4 h-4" />
-            <span>Sem custo adicional · Sem taxa de setup · Sem limite de usuários</span>
+          <div className="inline-flex flex-col sm:flex-row items-center gap-2 text-[#01FEC2] text-sm">
+            <CheckCircle className="w-4 h-4 flex-shrink-0" />
+            <span className="text-center sm:text-left">
+              <span className="sm:hidden">Sem custo adicional<br />Sem taxa de setup<br />Sem limite de usuários</span>
+              <span className="hidden sm:inline">Sem custo adicional · Sem taxa de setup · Sem limite de usuários</span>
+            </span>
           </div>
         </motion.div>
       </div>

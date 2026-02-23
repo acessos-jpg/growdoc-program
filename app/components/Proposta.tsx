@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Check, Clock, Shield, ArrowRight, Sparkles } from "lucide-react";
 
-const CHECKOUT_URL = "https://checkout.barte.com/payment-link/8018b5da-ec73-451f-a564-f520eee1b376";
+const CHECKOUT_URL = "/termos";
 
 const entregaveis = [
   "Funil APQ — até 32 peças de anúncios",
@@ -57,16 +57,16 @@ export default function Proposta() {
             className="absolute -top-3 left-8 bg-[#01FEC2] text-[#131515] text-xs font-bold px-4 py-1.5 rounded-full flex items-center gap-1.5"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            Setup de R$1.000 cortado para novos clientes
+            <span className="line-through">Setup de R$1.000</span> — descontado
           </motion.div>
 
           {/* Nome do plano */}
-          <div className="flex items-center justify-between flex-wrap gap-4 mb-8 pt-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 mb-8 pt-4">
             <div>
               <p className="text-[#01FEC2] text-sm font-semibold tracking-widest uppercase mb-1">Plano</p>
               <h3 className="text-2xl md:text-3xl font-bold">GrowDoc Program</h3>
             </div>
-            <div className="text-right">
+            <div className="text-left sm:text-right">
               <p className="text-white/40 text-sm">Investimento mensal</p>
               <div className="flex items-baseline gap-1">
                 <span className="text-white/60 text-lg">R$</span>
@@ -108,14 +108,14 @@ export default function Proposta() {
           {/* CTA */}
           <motion.a
             href={CHECKOUT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            
+            
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="flex items-center justify-center gap-3 w-full bg-[#01FEC2] text-[#131515] font-bold text-lg py-5 rounded-2xl glow-accent-strong hover:brightness-105 transition-all"
+            className="flex items-center justify-center gap-2 w-full bg-[#01FEC2] text-[#131515] font-bold text-sm sm:text-lg py-4 sm:py-5 px-3 sm:px-4 rounded-2xl glow-accent-strong hover:brightness-105 transition-all"
           >
-            Quero pacientes qualificados
-            <ArrowRight className="w-5 h-5" />
+            <span className="truncate">Quero pacientes qualificados</span>
+            <ArrowRight className="w-5 h-5 flex-shrink-0" />
           </motion.a>
 
           <p className="text-center text-white/25 text-xs mt-4">

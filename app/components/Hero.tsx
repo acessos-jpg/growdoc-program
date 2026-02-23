@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Zap } from "lucide-react";
 import { useRef } from "react";
 
-const CHECKOUT_URL = "https://checkout.barte.com/payment-link/8018b5da-ec73-451f-a564-f520eee1b376";
+const CHECKOUT_URL = "/termos";
 
 const words = ["Sua", "presença", "digital,", "do", "zero", "ao", "profissional."];
 
@@ -84,8 +84,8 @@ export default function Hero() {
         >
           <motion.a
             href={CHECKOUT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            
+            
             whileHover={{ scale: 1.04, boxShadow: "0 0 60px rgba(1,254,194,0.4)" }}
             whileTap={{ scale: 0.97 }}
             className="inline-flex items-center gap-3 bg-[#01FEC2] text-[#131515] font-bold text-base md:text-lg px-8 py-4 rounded-full transition-all"

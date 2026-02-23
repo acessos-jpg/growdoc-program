@@ -169,10 +169,10 @@ export default function EnsaioArtIA() {
 
       {/* Stats */}
       <div className="mt-16 px-6 md:px-12 max-w-6xl mx-auto">
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-4">
           {[
             { valor: "7 dias", label: "prazo máximo de entrega" },
-            { valor: "R$0", label: "com estúdio e fotógrafo" },
+            { valor: "R$0", label: "sem custo de estúdio" },
             { valor: "∞", label: "satisfação garantida" },
           ].map((stat, i) => (
             <motion.div
@@ -181,10 +181,10 @@ export default function EnsaioArtIA() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="text-center bg-white/3 border border-white/5 rounded-2xl p-6"
+              className="text-center bg-white/3 border border-white/5 rounded-2xl p-5 md:p-6"
             >
-              <div className="text-3xl md:text-4xl font-bold text-gradient">{stat.valor}</div>
-              <div className="text-white/35 text-sm mt-1">{stat.label}</div>
+              <div className="text-4xl md:text-5xl font-bold text-gradient">{stat.valor}</div>
+              <div className="text-white/35 text-sm md:text-base mt-2">{stat.label}</div>
             </motion.div>
           ))}
         </div>

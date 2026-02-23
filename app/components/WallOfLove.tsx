@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-const CHECKOUT_URL = "https://checkout.barte.com/payment-link/8018b5da-ec73-451f-a564-f520eee1b376";
+const CHECKOUT_URL = "/termos";
 
 // Depoimentos expandidos da Wall of Love
 const depoimentos = [
@@ -131,8 +131,8 @@ export default function WallOfLove() {
         <p className="text-white/30 text-sm mb-4">Já viu o suficiente?</p>
         <motion.a
           href={CHECKOUT_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+          
+          
           whileHover={{ scale: 1.04, boxShadow: "0 0 60px rgba(1,254,194,0.4)" }}
           whileTap={{ scale: 0.97 }}
           className="inline-flex items-center gap-3 bg-[#01FEC2] text-[#131515] font-bold text-lg px-10 py-5 rounded-full"

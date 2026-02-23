@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-const CHECKOUT_URL = "https://checkout.barte.com/payment-link/8018b5da-ec73-451f-a564-f520eee1b376";
+const CHECKOUT_URL = "/termos";
 
 export default function Navbar() {
   return (
@@ -23,8 +23,8 @@ export default function Navbar() {
       />
       <a
         href={CHECKOUT_URL}
-        target="_blank"
-        rel="noopener noreferrer"
+        
+        
         className="hidden md:inline-flex items-center gap-2 bg-[#01FEC2] text-[#131515] font-semibold text-sm px-5 py-2.5 rounded-full hover:brightness-110 transition-all"
       >
         Quero pacientes qualificados

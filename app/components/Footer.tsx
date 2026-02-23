@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { ArrowRight, Clock } from "lucide-react";
 
-const CHECKOUT_URL = "https://checkout.barte.com/payment-link/8018b5da-ec73-451f-a564-f520eee1b376";
+const CHECKOUT_URL = "/termos";
 
 export default function Footer() {
   return (
@@ -62,8 +62,8 @@ export default function Footer() {
 
           <motion.a
             href={CHECKOUT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            
+            
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
             animate={{

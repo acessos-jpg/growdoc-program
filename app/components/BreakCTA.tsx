@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Eye, MousePointerClick, MessageCircle } from "lucide-react";
 
-const CHECKOUT_URL = "https://checkout.barte.com/payment-link/8018b5da-ec73-451f-a564-f520eee1b376";
+const CHECKOUT_URL = "/termos";
 
 const messages = [
   {
@@ -61,8 +61,8 @@ export default function BreakCTA({ variant = 0 }: BreakCTAProps) {
 
             <motion.a
               href={CHECKOUT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              
+              
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="inline-flex items-center gap-2 bg-[#01FEC2]/10 border border-[#01FEC2]/30 text-[#01FEC2] font-semibold px-6 py-3 rounded-full hover:bg-[#01FEC2]/20 transition-colors"
