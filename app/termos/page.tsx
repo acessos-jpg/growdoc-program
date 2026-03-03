@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Check, Shield, Clock, FileText, ArrowRight, AlertCircle, Info } from "lucide-react";
 import confetti from "canvas-confetti";
 
-const CHECKOUT_URL = "https://checkout.barte.com/payment-link/8018b5da-ec73-451f-a564-f520eee1b376";
+const CHECKOUT_URL = "https://checkout.barte.com/payment-link/51d42282-cc93-468f-b10a-382ef1feba00";
 
 const pontosPrincipais = [
   {
@@ -45,9 +45,9 @@ const pontosPrincipais = [
 
 const termosCompletos = `CONTRATO DE PRESTAÇÃO DE SERVIÇOS — GROWDOC PROGRAM
 
-CONTRATADA: UPLEVEL EMPREENDIMENTOS LTDA.
-CNPJ: 40.336.481/0001-25
-Sede: Barueri/SP
+CONTRATADA: GROWDOC LTDA.
+CNPJ: 65.329.313/0001-33
+Sede: Belo Horizonte/MG
 Contato: financeiro@growdoc.com.br
 
 CONTRATANTE: Identificado no momento da compra (dados fornecidos na plataforma de pagamento).
@@ -79,7 +79,7 @@ Os valores pagos não são restituídos em hipótese alguma, independentemente d
 O encerramento da contratação exige comunicação formal por escrito (e-mail ou mensagem no grupo do WhatsApp do projeto) com antecedência mínima de 30 (trinta) dias corridos. O prazo de aviso prévio é improrrogável e não pode ser reduzido unilateralmente pelo Contratante. Durante o período de aviso prévio, os serviços continuam sendo prestados normalmente e as obrigações financeiras do Contratante permanecem vigentes. Rescisão possível a partir do 3º mês, sem ônus além do aviso prévio.
 
 8. ISENÇÃO DE GARANTIA DE RESULTADO
-A Uplevel se exime de qualquer garantia de resultado comercial, incluindo, mas não se limitando a: número de pacientes gerados, taxa de conversão, retorno financeiro ou faturamento. O objetivo da GrowDoc é a entrega de leads qualificados (potenciais pacientes); a conversão desses contatos em consultas e procedimentos depende de fatores externos à execução dos serviços, como disponibilidade de agenda, habilidade de atendimento e perfil do consultório. A Contratada se compromete exclusivamente com a entrega dos itens descritos no objeto deste contrato.
+A GrowDoc se exime de qualquer garantia de resultado comercial, incluindo, mas não se limitando a: número de pacientes gerados, taxa de conversão, retorno financeiro ou faturamento. O objetivo da GrowDoc é a entrega de leads qualificados (potenciais pacientes); a conversão desses contatos em consultas e procedimentos depende de fatores externos à execução dos serviços, como disponibilidade de agenda, habilidade de atendimento e perfil do consultório. A Contratada se compromete exclusivamente com a entrega dos itens descritos no objeto deste contrato.
 
 9. APROVAÇÃO TÁCITA DE ENTREGÁVEIS
 Materiais, peças e entregáveis enviados para aprovação serão considerados automaticamente aprovados caso o Contratante não manifeste objeção por escrito em até 5 (cinco) dias corridos após o envio. Revisões solicitadas após esse prazo poderão estar sujeitas a cobranças adicionais.
@@ -100,7 +100,7 @@ Em caso de descumprimento não sanado em 30 dias, a parte infratora estará suje
 Os dados pessoais fornecidos pelo Contratante serão utilizados exclusivamente para execução deste contrato e comunicação relacionada ao projeto, nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
 
 15. FORO
-Comarca de Barueri/SP, com renúncia a qualquer outro, por mais privilegiado que seja.
+Comarca de Belo Horizonte/MG, com renúncia a qualquer outro, por mais privilegiado que seja.
 
 Ao clicar em "Entendi, quero começar!", o Contratante declara ter lido, compreendido e concordado integralmente com todos os termos acima. Este aceite eletrônico tem validade jurídica equivalente a uma assinatura, sendo registrado com data, hora e identificação do dispositivo, nos termos do art. 10 da MP nº 2.200-2/2001.
 
@@ -354,7 +354,7 @@ export default function TermosPage() {
 
         {/* Rodapé */}
         <p className="text-center text-white/15 text-xs mt-10">
-          UPLEVEL EMPREENDIMENTOS LTDA. · CNPJ 40.336.481/0001-25 · Barueri/SP
+          GROWDOC LTDA. · CNPJ 65.329.313/0001-33 · Belo Horizonte/MG
         </p>
       </div>
     </main>
