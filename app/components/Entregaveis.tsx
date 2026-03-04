@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Globe, MapPin, Camera, BarChart3, Users, Megaphone, ArrowUpRight } from "lucide-react";
+// ArrowUpRight kept for potential future use
 
 export default function Entregaveis() {
   return (
@@ -17,7 +18,7 @@ export default function Entregaveis() {
         >
           <span className="text-[#01FEC2] text-sm font-semibold tracking-widest uppercase">O que você recebe</span>
           <h2 className="mt-3 text-4xl md:text-5xl font-bold leading-tight max-w-2xl">
-            6 entregáveis que geram{" "}
+            7 entregáveis que geram{" "}
             <span className="text-gradient">pacientes todo mês</span>
           </h2>
         </motion.div>
@@ -191,7 +192,7 @@ export default function Entregaveis() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
             whileHover={{ y: -6 }}
-            className="md:col-span-2 relative bg-[#1a1d1d] border border-[#2a2e2e] hover:border-[#01FEC2]/20 rounded-3xl p-7 overflow-hidden group transition-all duration-300"
+            className="relative bg-[#1a1d1d] border border-[#2a2e2e] hover:border-[#01FEC2]/20 rounded-3xl p-7 overflow-hidden group transition-all duration-300"
           >
             <span className="text-7xl font-bold text-white/3 absolute top-4 right-8 select-none">06</span>
 
@@ -213,6 +214,44 @@ export default function Entregaveis() {
               ))}
             </div>
           </motion.div>
+          {/* Manual de Sobrevivência */}
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.35 }}
+            whileHover={{ y: -6 }}
+            className="md:col-span-2 relative bg-[#1a1d1d] border border-[#2a2e2e] hover:border-[#01FEC2]/20 rounded-3xl p-7 overflow-hidden group transition-all duration-300"
+          >
+            <span className="text-7xl font-bold text-white/3 absolute top-4 right-8 select-none">07</span>
+
+            {/* Mini capa de livro com branding GrowDoc */}
+            <div className="mb-5 relative w-12 h-14 flex-shrink-0">
+              <div className="absolute left-0 top-0 w-2.5 h-full rounded-l-sm bg-[#006C60]" />
+              <div className="absolute left-2 top-0 right-0 h-full rounded-r-md bg-gradient-to-br from-[#008879] to-[#006C60] flex flex-col items-center justify-center gap-1 overflow-hidden shadow-lg group-hover:from-[#01FEC2]/80 group-hover:to-[#008879] transition-all duration-300">
+                <img src="/images/logo-white.png" alt="GrowDoc" className="w-6 object-contain opacity-90" />
+                <div className="flex flex-col gap-0.5 w-5 mt-0.5">
+                  <div className="h-px bg-white/40 rounded-full w-full" />
+                  <div className="h-px bg-white/25 rounded-full w-3/4" />
+                  <div className="h-px bg-white/25 rounded-full w-full" />
+                </div>
+              </div>
+            </div>
+
+            <h3 className="text-xl font-bold mb-2">Manual de Sobrevivência do Marketing Médico</h3>
+            <p className="text-white/45 text-sm leading-relaxed mb-4 max-w-md">
+              Livro digital exclusivo GrowDoc com tudo que o médico precisa saber sobre marketing na saúde. Disponível para consumo enquanto a assinatura estiver ativa.
+            </p>
+
+            <div className="flex flex-wrap gap-2">
+              {["Livro digital", "Marketing médico", "Para médicos"].map((tag) => (
+                <span key={tag} className="text-xs text-[#01FEC2]/70 bg-[#01FEC2]/6 border border-[#01FEC2]/12 px-2.5 py-1 rounded-full">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+
         </div>
       </div>
     </section>

@@ -12,6 +12,7 @@ const entregaveis = [
   "CRM GrowDoc — sem custo adicional",
   "Ensaio ART.IA — 5 fotos profissionais",
   "Suporte à sua secretária",
+  "Manual de Sobrevivência do Marketing Médico (livro digital)",
 ];
 
 const condicoes = [

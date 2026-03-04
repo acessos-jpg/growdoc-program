@@ -7,6 +7,7 @@ import { Check, Shield, Clock, FileText, ArrowRight, AlertCircle, Info } from "l
 import confetti from "canvas-confetti";
 
 const CHECKOUT_URL = "https://checkout.barte.com/payment-link/51d42282-cc93-468f-b10a-382ef1feba00";
+const FORMSPREE_URL = "https://formspree.io/f/xpqjvelq";
 
 const pontosPrincipais = [
   {
@@ -19,6 +20,7 @@ const pontosPrincipais = [
       { tipo: "ok", texto: "Ficha Google Meu Negócio com atualizações mensais de SEO" },
       { tipo: "ok", texto: "Ensaio ART.IA — 5 fotos profissionais geradas com IA" },
       { tipo: "ok", texto: "Suporte à sua secretária na condução e conversão dos leads em consultas" },
+      { tipo: "ok", texto: "Manual de Sobrevivência do Marketing Médico (livro digital exclusivo GrowDoc)" },
     ],
   },
   {
@@ -61,7 +63,8 @@ b) CRM GrowDoc — sistema de gestão de contatos gerados pelo tráfego, sem cus
 c) Landing Page de alta conversão (hospedada no domínio GrowDoc);
 d) Configuração e atualização mensal da Ficha Google Meu Negócio com palavras-chave de SEO;
 e) Ensaio ART.IA — 5 fotos profissionais geradas com IA;
-f) Suporte à secretária (física ou virtual) do Contratante na condução e conversão dos leads em consultas.
+f) Suporte à secretária (física ou virtual) do Contratante na condução e conversão dos leads em consultas;
+g) Manual de Sobrevivência do Marketing Médico — livro digital exclusivo GrowDoc, disponível para consumo enquanto a assinatura estiver ativa.
 
 3. PAGAMENTO
 Valor: R$ 2.997,00 por mês, pagável via PIX, boleto ou cartão de crédito. O link de pagamento tem validade de 5 dias corridos. A cobrança é mensal e recorrente enquanto o contrato estiver vigente.
@@ -106,9 +109,32 @@ Ao clicar em "Entendi, quero começar!", o Contratante declara ter lido, compree
 
 A confirmação do pagamento constitui aceite integral e irrevogável de todos os termos e condições desta contratação, independentemente de qualquer outra formalidade.`;
 
+async function registrarAceite(nome: string, email: string) {
+  let ip = "desconhecido";
+  try {
+    const r = await fetch("https://api.ipify.org?format=json");
+    const d = await r.json();
+    ip = d.ip;
+  } catch {}
+
+  const timestamp = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
+
+  try {
+    fetch(FORMSPREE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ nome, email, plano: "GrowDoc Program", timestamp, ip }),
+    });
+  } catch {}
+}
+
 export default function TermosPage() {
   const [acordoMarcado, setAcordoMarcado] = useState(false);
   const [termosAbertos, setTermosAbertos] = useState(false);
+  const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
+
+  const podeProsseguir = acordoMarcado && nome.trim().length > 2 && email.includes("@");
 
   const handleCheckbox = (checked: boolean) => {
     setAcordoMarcado(checked);
@@ -123,8 +149,9 @@ export default function TermosPage() {
     }
   };
 
-  const handleConcordar = (e: React.MouseEvent) => {
-    if (!acordoMarcado) { e.preventDefault(); return; }
+  const handleConcordar = async (e: React.MouseEvent) => {
+    if (!podeProsseguir) { e.preventDefault(); return; }
+    registrarAceite(nome, email);
   };
 
   return (
@@ -292,14 +319,35 @@ export default function TermosPage() {
           <AnimatePresence>
             {acordoMarcado && (
               <motion.div
-                initial={{ opacity: 0, y: 8, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3 }}
-                className="mt-4 flex items-center gap-2 text-[#01FEC2] text-sm font-medium"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.35 }}
+                className="mt-5 space-y-3"
               >
-                <span className="text-lg">🎉</span>
-                Ótimo! Você está a um passo de transformar sua presença digital.
+                <p className="text-[#01FEC2] text-sm font-medium flex items-center gap-2">
+                  <span>🎉</span> Ótimo! Só mais dois campos para registrar seu aceite.
+                </p>
+                <div>
+                  <label className="block text-white/40 text-xs mb-1.5 font-medium">Nome completo</label>
+                  <input
+                    type="text"
+                    value={nome}
+                    onChange={(e) => setNome(e.target.value)}
+                    placeholder="Dr. João Silva"
+                    className="w-full bg-[#1a1d1d] border border-white/10 rounded-xl py-3 px-4 text-sm text-white placeholder:text-white/20 outline-none transition-colors focus:border-[#01FEC2]/50 font-[Axiforma,sans-serif]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-white/40 text-xs mb-1.5 font-medium">E-mail</label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="joao@exemplo.com"
+                    className="w-full bg-[#1a1d1d] border border-white/10 rounded-xl py-3 px-4 text-sm text-white placeholder:text-white/20 outline-none transition-colors focus:border-[#01FEC2]/50 font-[Axiforma,sans-serif]"
+                  />
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -325,14 +373,14 @@ export default function TermosPage() {
           transition={{ duration: 0.4, delay: 0.8 }}
         >
           <motion.a
-            href={acordoMarcado ? CHECKOUT_URL : undefined}
+            href={podeProsseguir ? CHECKOUT_URL : undefined}
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleConcordar}
-            whileHover={acordoMarcado ? { scale: 1.02 } : {}}
-            whileTap={acordoMarcado ? { scale: 0.98 } : {}}
+            whileHover={podeProsseguir ? { scale: 1.02 } : {}}
+            whileTap={podeProsseguir ? { scale: 0.98 } : {}}
             className={`flex items-center justify-center gap-3 w-full font-bold text-base py-4 rounded-2xl transition-all duration-300 ${
-              acordoMarcado
+              podeProsseguir
                 ? "bg-[#01FEC2] text-[#131515] cursor-pointer shadow-[0_0_40px_rgba(1,254,194,0.25)]"
                 : "bg-white/5 text-white/25 cursor-not-allowed border border-white/10"
             }`}
@@ -344,6 +392,11 @@ export default function TermosPage() {
           {!acordoMarcado && (
             <p className="text-center text-white/25 text-xs mt-3">
               Marque a caixa acima para continuar
+            </p>
+          )}
+          {acordoMarcado && !podeProsseguir && (
+            <p className="text-center text-white/25 text-xs mt-3">
+              Preencha nome e e-mail para continuar
             </p>
           )}
 
