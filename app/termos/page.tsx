@@ -7,7 +7,9 @@ import { Check, Shield, Clock, FileText, ArrowRight, AlertCircle, Info } from "l
 import confetti from "canvas-confetti";
 
 const CHECKOUT_URL = "https://checkout.barte.com/payment-link/51d42282-cc93-468f-b10a-382ef1feba00";
-const FORMSPREE_URL = "https://formspree.io/f/xpqjvelq";
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbycap7g8OWi2A64SsQ2hkeqhie4SeqRnXXsnrM8QVb9RT_Fy7KsV8Mzw_pBSbLT71Zf/exec";
+const PLANO = "GrowDoc Program";
+const ENTREGAVEIS = "Campanhas Google Ads + Meta Ads APQ (ate 32 pecas), CRM GrowDoc, Landing Page, Google Meu Negocio (SEO), Ensaio ART.IA (5 fotos), Suporte secretaria, Manual de Sobrevivencia do Marketing Medico";
 
 const pontosPrincipais = [
   {
@@ -109,23 +111,10 @@ Ao clicar em "Entendi, quero começar!", o Contratante declara ter lido, compree
 
 A confirmação do pagamento constitui aceite integral e irrevogável de todos os termos e condições desta contratação, independentemente de qualquer outra formalidade.`;
 
-async function registrarAceite(nome: string, email: string) {
-  let ip = "desconhecido";
-  try {
-    const r = await fetch("https://api.ipify.org?format=json");
-    const d = await r.json();
-    ip = d.ip;
-  } catch {}
-
+function registrarAceite(nome: string, email: string) {
   const timestamp = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
-
-  try {
-    fetch(FORMSPREE_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ nome, email, plano: "GrowDoc Program", timestamp, ip }),
-    });
-  } catch {}
+  const params = new URLSearchParams({ nome, email, cpf: "-", telefone: "-", valorPago: "R$ 2.997,00/mes", entregaveis: ENTREGAVEIS, plano: PLANO, timestamp, ip: "-" });
+  try { navigator.sendBeacon(`${WEBHOOK_URL}?${params.toString()}`); } catch { new window.Image().src = `${WEBHOOK_URL}?${params.toString()}`; }
 }
 
 export default function TermosPage() {
@@ -149,9 +138,11 @@ export default function TermosPage() {
     }
   };
 
-  const handleConcordar = async (e: React.MouseEvent) => {
+  const handleConcordar = (e: React.MouseEvent) => {
     if (!podeProsseguir) { e.preventDefault(); return; }
+    e.preventDefault();
     registrarAceite(nome, email);
+    window.open(CHECKOUT_URL, "_blank");
   };
 
   return (
