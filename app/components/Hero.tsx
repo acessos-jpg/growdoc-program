@@ -39,16 +39,6 @@ export default function Hero() {
       </div>
 
       <motion.div style={{ y, opacity }} className="relative z-10 flex flex-col items-center text-center px-6 pt-24">
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-8 inline-flex items-center gap-2 border border-[#01FEC2]/25 rounded-full px-5 py-2 text-sm text-[#01FEC2]/80 bg-[#01FEC2]/5 backdrop-blur-sm"
-        >
-          <Zap className="w-4 h-4 text-[#01FEC2]" />
-          Funil de Aquisição de Paciente Qualificado
-        </motion.div>
 
         {/* Headline */}
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.05] max-w-5xl mb-6">
@@ -90,24 +80,11 @@ export default function Hero() {
             whileTap={{ scale: 0.97 }}
             className="inline-flex items-center gap-3 bg-[#01FEC2] text-[#131515] font-bold text-base md:text-lg px-8 py-4 rounded-full transition-all"
           >
-            Quero pacientes qualificados
+            Começar agora
             <ArrowRight className="w-5 h-5" />
           </motion.a>
         </motion.div>
 
-        {/* Trust */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1.4 }}
-          className="mt-14 flex flex-wrap justify-center gap-8 text-sm text-white/30"
-        >
-          {["Time completo dedicado", "Mínimo 3 meses", "Primeiros resultados em semanas"].map((item) => (
-            <span key={item} className="flex items-center gap-2">
-              <span className="text-[#01FEC2]">✓</span> {item}
-            </span>
-          ))}
-        </motion.div>
 
         {/* Scroll hint */}
         <motion.div

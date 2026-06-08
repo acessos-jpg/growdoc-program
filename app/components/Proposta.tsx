@@ -37,8 +37,7 @@ export default function Proposta() {
         >
           <span className="text-[#01FEC2] text-sm font-semibold tracking-widest uppercase">Sua proposta</span>
           <h2 className="mt-3 text-3xl md:text-4xl font-bold">
-            Pacientes qualificados{" "}
-            <span className="text-gradient">todo mês</span>
+            Proposta
           </h2>
         </motion.div>
 
@@ -115,7 +114,7 @@ export default function Proposta() {
             whileTap={{ scale: 0.98 }}
             className="flex items-center justify-center gap-2 w-full bg-[#01FEC2] text-[#131515] font-bold text-sm sm:text-lg py-4 sm:py-5 px-3 sm:px-4 rounded-2xl glow-accent-strong hover:brightness-105 transition-all"
           >
-            <span className="truncate">Quero pacientes qualificados</span>
+            <span className="truncate">Começar agora</span>
             <ArrowRight className="w-5 h-5 flex-shrink-0" />
           </motion.a>
 

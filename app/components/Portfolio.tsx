@@ -124,7 +124,7 @@ export default function Portfolio() {
           <span className="text-[#01FEC2] text-sm font-semibold tracking-widest uppercase">Nossas páginas</span>
           <h2 className="mt-3 text-4xl md:text-5xl font-bold">
             Páginas que{" "}
-            <span className="text-gradient">convertem pacientes</span>
+            <span className="text-gradient">convertem leads</span>
           </h2>
           <p className="mt-3 text-white/40 text-sm">
             Clique em qualquer página para expandir a capa.

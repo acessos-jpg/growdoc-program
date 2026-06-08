@@ -76,13 +76,10 @@ export default function Footer() {
             transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
             className="inline-flex items-center gap-3 bg-[#01FEC2] text-[#131515] font-bold text-xl px-12 py-5 rounded-full"
           >
-            Quero pacientes qualificados
+            Começar agora
             <ArrowRight className="w-6 h-6" />
           </motion.a>
 
-          <p className="mt-6 text-white/20 text-sm">
-            R$2.997/mês · Plano semestral · Setup grátis
-          </p>
         </motion.div>
       </div>
 

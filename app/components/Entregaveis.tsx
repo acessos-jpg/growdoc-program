@@ -43,10 +43,10 @@ export default function Entregaveis() {
               <Megaphone className="w-7 h-7 text-[#01FEC2]" />
             </div>
 
-            <h3 className="text-2xl md:text-3xl font-bold mb-3">Funil APQ — Aquisição de Paciente Qualificado</h3>
+            <h3 className="text-2xl md:text-3xl font-bold mb-3">Funil APQ — Aquisição de Lead</h3>
             <p className="text-white/50 leading-relaxed max-w-lg mb-6">
               Estrutura completa de anúncios no Instagram e Meta (Facebook) para geração de leads.
-              Até 32 peças únicas entre estáticos e vídeos, otimizados para atrair pacientes qualificados.
+              Até 32 peças únicas entre estáticos e vídeos, otimizados para atrair leads.
             </p>
 
             <div className="flex flex-wrap gap-2">

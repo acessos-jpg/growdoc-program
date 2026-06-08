@@ -27,7 +27,7 @@ export default function Navbar() {
         
         className="hidden md:inline-flex items-center gap-2 bg-[#01FEC2] text-[#131515] font-semibold text-sm px-5 py-2.5 rounded-full hover:brightness-110 transition-all"
       >
-        Quero pacientes qualificados
+        Começar agora
       </a>
     </motion.nav>
   );
